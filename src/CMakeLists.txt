@@ -1,13 +1,13 @@
 # redir need linux/* stuff
 if (LINUX)
-    option(WITH_SS_REDIR "Build ss-redir" ON)
-    option(WITH_SS_MANAGER "Build ss-manager" ON)
+    option(WITH_SS_REDIR "Build ss-redir" OFF)
+    option(WITH_SS_MANAGER "Build ss-manager" OFF)
 else ()
     option(WITH_SS_REDIR "Build ss-redir" OFF)
     option(WITH_SS_MANAGER "Build ss-manager" OFF)
 endif ()
 
-
+set(CMAKE_VERBOSE_MAKEFILE ON)
 set(SS_ACL_SOURCE
         acl.c
         rule.c
@@ -97,11 +97,12 @@ include_directories(${LIBSODIUM_INCLUDE_DIR})
 endif ()
 
 if (WITH_STATIC)
+    message(">>>>>>>>>>>>>>>>>>static")
 find_library(LIBSODIUM libsodium.a)
 find_library(LIBMBEDTLS libmbedtls.a)
 find_library(LIBMBEDCRYPTO libmbedcrypto.a)
 find_library(LIBEV libev.a)
-find_library(LIBUDNS libcares.a)
+find_library(LIBUDNS libudns.a)
 find_library(LIBPCRE libpcre.a)
 
 # Dependencies we need for static and shared
@@ -185,7 +186,7 @@ add_library(shadowsocks-libev STATIC ${LIBSHADOWSOCKS_LIBEV_SOURCE})
 target_compile_definitions(ss-server PUBLIC -DMODULE_REMOTE)
 target_compile_definitions(ss-tunnel PUBLIC -DMODULE_TUNNEL)
 target_compile_definitions(ss-manager PUBLIC -DMODULE_MANAGER)
-target_compile_definitions(ss-local PUBLIC -DMODULE_LOCAL)
+target_compile_definitions(ss-local PUBLIC -DMODULE_LOCAL )
 target_compile_definitions(ss-redir PUBLIC -DMODULE_REDIR)
 target_compile_definitions(shadowsocks-libev PUBLIC -DMODULE_LOCAL -DLIB_ONLY)
 

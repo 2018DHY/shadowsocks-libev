@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.2)
+cmake_minimum_required(VERSION 4.0)
 
 set(PROJECT_NAME shadowsocks-libev)
 set(RELEASE_DATE 2020-09-15)

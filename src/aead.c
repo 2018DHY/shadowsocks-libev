@@ -148,6 +148,19 @@ static const int supported_aead_ciphers_tag_size[AEAD_CIPHER_NUM] = {
 #endif
 };
 
+/**
+ *
+ * @param cipher_ctx
+ * @param c buffer
+ * @param clen buffer len
+ * @param m 要加密的数据
+ * @param mlen 要加密数据的长度
+ * @param ad associate data
+ * @param adlen associate data len
+ * @param n
+ * @param k
+ * @return
+ */
 static int
 aead_cipher_encrypt(cipher_ctx_t *cipher_ctx,
                     uint8_t *c,
@@ -497,9 +510,18 @@ aead_decrypt_all(buffer_t *ciphertext, cipher_t *cipher, size_t capacity)
     return CRYPTO_OK;
 }
 
+/**
+ *
+ * @para
+ * @param p plaintext
+ * @param c buffer
+ * @param n nonce/iv
+ * @param plen plaintext len
+ * @return
+ */
 static int
 aead_chunk_encrypt(cipher_ctx_t *ctx, uint8_t *p, uint8_t *c,
-                   uint8_t *n, uint16_t plen)
+                   uint8_t *n, uint16_t plen)//plaintext len
 {
     size_t nlen = ctx->cipher->nonce_len;
     size_t tlen = ctx->cipher->tag_len;
@@ -558,7 +580,7 @@ aead_encrypt(buffer_t *plaintext, cipher_ctx_t *cipher_ctx, size_t capacity)
     if (!cipher_ctx->init) {
         salt_ofst = salt_len;
     }
-
+    //网络包构成salt(不加密)+data长度(2字节加密)+对data长度加密后的tag+data(加密)+data产生的tag
     size_t out_len = salt_ofst + 2 * tag_len + plaintext->len + CHUNK_SIZE_LEN;
     brealloc(&tmp, out_len, capacity);
     ciphertext      = &tmp;

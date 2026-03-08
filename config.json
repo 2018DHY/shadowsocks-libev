@@ -1,0 +1,7 @@
+{
+    "server":"cefzhkbi.centerlag.xyz",
+    "server_port":572,
+    "local_port":7893,
+    "password":"b0aa109f-906b-4f1c-b46d-d0dc1e128cf0",
+    "method":"aes-128-gcm"
+}

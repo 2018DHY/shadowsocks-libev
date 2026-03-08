@@ -98,3 +98,4 @@ doc/*.html
 # Visual Studio Code
 .vscode/*
 .devcontainer/*
+cmake-build-debug/
